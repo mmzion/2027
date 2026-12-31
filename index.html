@@ -6,18 +6,18 @@
 <title>শুভ নববর্ষ ২০২৭!</title>
 <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--gold:#f5c542;--lite:#fff2c2;--bg:#090714}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{--gold:#f5c542;--lite:#fff2c2;--bg:#090714;--card:rgba(255,255,255,.06);--border:rgba(245,197,66,.35)}
+html{scroll-behavior:smooth}
 body{
   font-family:'Tiro Bangla',serif;
-  background:radial-gradient(ellipse at 50% 20%,#241b45,#0d091f 58%,#05040a);
-  color:#f4f0ff;min-height:100vh;min-height:100dvh;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;padding:20px;text-align:center
+  background:radial-gradient(ellipse at 50% 15%,#261b4d,#0e0a21 55%,#05040a);
+  color:#f4f0ff;min-height:100vh;overflow-x:hidden;line-height:1.8
 }
-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
 .stars{
-  position:fixed;inset:0;pointer-events:none;opacity:.35;
+  position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
   background:
     radial-gradient(1.5px 1.5px at 18% 22%,#fff 50%,transparent),
     radial-gradient(1.5px 1.5px at 78% 14%,var(--gold) 50%,transparent),
@@ -25,79 +25,207 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
     radial-gradient(2px 2px at 85% 65%,var(--gold) 50%,transparent);
   background-size:200px 220px
 }
-.card{
-  position:relative;z-index:2;max-width:410px;width:100%;
-  padding:44px 28px 36px;border-radius:26px;
-  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(245,197,66,.4);
-  box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 28px rgba(245,197,66,.08);
-  animation:pop .85s cubic-bezier(.2,.85,.25,1)
-}
-@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:10;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+main{position:relative;z-index:2;max-width:460px;margin:auto;padding:0 18px 90px}
+section{padding:52px 0;text-align:center}
+
+/* হিরো সেকশন */
+.hero{min-height:92dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tag{
-  display:inline-block;padding:5px 16px;border-radius:20px;
-  font-family:'Hind Siliguri',sans-serif;font-size:12.5px;font-weight:600;
+  display:inline-block;padding:6px 18px;border-radius:24px;
+  font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:600;
   letter-spacing:.8px;color:var(--gold);
-  background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);
-  margin-bottom:20px
+  background:rgba(245,197,66,.12);border:1px solid var(--border);margin-bottom:20px
 }
 h1{
-  font-family:'Galada',cursive;font-size:40px;line-height:1.45;
+  font-family:'Galada',cursive;font-size:44px;line-height:1.4;
   background:linear-gradient(110deg,#f5c542,#fff5cf 48%,#f5c542);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  margin-bottom:6px
-}
-.divider{
-  width:110px;height:1px;margin:8px auto 18px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent)
+  -webkit-background-clip:text;background-clip:text;color:transparent
 }
 .name{
-  font-family:'Hind Siliguri',sans-serif;font-size:27px;font-weight:700;
-  color:#fff;margin-bottom:18px;line-height:1.4;
-  text-shadow:0 0 20px rgba(245,197,66,.45)
+  font-family:'Hind Siliguri',sans-serif;font-size:32px;font-weight:700;
+  color:#fff;margin:8px 0 18px;text-shadow:0 0 24px rgba(245,197,66,.55)
 }
-p.msg{
-  font-size:16.5px;line-height:2;color:#e0dbf2;margin-bottom:28px
+.divider{width:120px;height:1px;margin:10px auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero p{font-size:17px;color:#dfd9f5;line-height:2;margin-bottom:30px;max-width:360px}
+
+h2{
+  font-family:'Galada',cursive;font-size:32px;line-height:1.5;margin-bottom:14px;
+  background:linear-gradient(110deg,#f5c542,#fff5cf 50%,#f5c542);
+  -webkit-background-clip:text;background-clip:text;color:transparent
 }
+.sub{font-family:'Hind Siliguri',sans-serif;font-size:14.5px;color:#b8b0d4;margin-bottom:22px}
+
+.glass{
+  padding:28px 22px;border-radius:22px;
+  background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,0,0,.45)
+}
+
+/* বাটন */
 .btn{
-  position:relative;overflow:hidden;
-  display:inline-block;padding:12px 30px;border-radius:30px;
+  position:relative;overflow:hidden;display:inline-block;
+  padding:12px 28px;border-radius:30px;
   font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:15.5px;
   background:linear-gradient(135deg,#f5c542,#d4941c);color:#140e02;
-  border:0;cursor:pointer;box-shadow:0 8px 24px rgba(245,197,66,.32);
-  transition:transform .2s,filter .2s
+  box-shadow:0 8px 24px rgba(245,197,66,.3);transition:transform .2s,filter .2s
 }
 .btn:active{transform:scale(.96);filter:brightness(1.1)}
-.btn::after{
-  content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
-  transform:skewX(-20deg);animation:shine 4s infinite
+.btn-out{
+  display:inline-block;padding:10px 22px;border-radius:30px;margin-top:16px;
+  font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--lite);
+  border:1px solid var(--border);background:rgba(255,255,255,.04)
 }
-@keyframes shine{0%{left:-100%}35%,100%{left:200%}}
-.from{
-  margin-top:24px;font-family:'Hind Siliguri',sans-serif;
-  font-size:14px;color:#b2a9cf
+
+/* কাউন্টডাউন */
+#clock{display:flex;justify-content:center;gap:12px;font-family:'Hind Siliguri',sans-serif}
+.unit{
+  padding:14px 12px;min-width:82px;border-radius:16px;
+  background:var(--card);border:1px solid var(--border)
 }
+.unit b{display:block;font-size:28px;color:var(--gold);line-height:1.2}
+
+/* ফ্লিপ কার্ড */
+.card{display:block;width:100%;height:175px;perspective:1000px;margin-bottom:18px}
+.card>div{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.card.flip>div{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:22px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(145deg,rgba(48,32,88,.85),rgba(20,14,42,.9));
+  border:1px solid var(--border);line-height:1.9
+}
+.front{font-family:'Galada',cursive;font-size:26px;color:var(--lite)}
+.front small{font-family:'Hind Siliguri',sans-serif;font-size:13px;color:#b8b0d4}
+.rear{transform:rotateY(180deg);font-size:16.5px;color:#ece7ff}
+
+/* ফানুস */
+#lanternMsg{margin-top:16px;min-height:28px;color:var(--lite);font-size:16.5px}
+.fly{
+  position:fixed;z-index:5;pointer-events:none;width:44px;height:56px;margin-left:-22px;
+  border-radius:45% 45% 18% 18%/55% 55% 12% 12%;
+  background:radial-gradient(ellipse at 50% 85%,#fffbe0,#ffb347 35%,#d9531e 75%,#8c2a10);
+  box-shadow:0 0 30px 8px #ff9a3a66;
+  animation:fly 6.5s cubic-bezier(.4,.1,.7,1) forwards
+}
+@keyframes fly{
+  0%{transform:translate(0,0);opacity:0}
+  10%{opacity:1}
+  45%{transform:translate(18px,-40vh) rotate(5deg) scale(.85)}
+  100%{transform:translate(-15px,-115vh) scale(.4);opacity:0}
+}
+
+/* স্ক্র্যাচ কার্ড */
+.sbox{position:relative;height:180px;display:flex;align-items:center;justify-content:center;padding:18px;border-radius:20px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(145deg,#2a1b54,#140d2b)}
+.sbox p{font-size:17.5px;line-height:1.95;color:var(--lite);visibility:hidden}
+.sbox.ready p{visibility:visible}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s}
+.sbox.open #scratch{opacity:0;pointer-events:none}
+
+/* শেয়ার / লিংক জেনারেটর */
+.share-box{display:flex;gap:8px;margin-top:14px}
+.share-box input{
+  flex:1;padding:11px 14px;border-radius:14px;border:1px solid var(--border);
+  background:rgba(0,0,0,.35);color:#fff;font-family:'Hind Siliguri',sans-serif;font-size:15px;outline:none
+}
+.share-box input::placeholder{color:#9a91b8}
+#copyMsg{margin-top:10px;font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--gold);min-height:22px}
+
+.from{margin-top:26px;font-family:'Hind Siliguri',sans-serif;font-size:14.5px;color:#b2a9cf}
 .from b{color:var(--gold)}
+
+/* স্ক্রল অ্যানিমেশন */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <div class="stars"></div>
 <canvas id="fx"></canvas>
+<div id="bar"></div>
 
-<div class="card">
-  <div class="tag">✨ HAPPY NEW YEAR 2027 ✨</div>
-  <h1>শুভ নববর্ষ!</h1>
-  <div class="divider"></div>
-  <div class="name" id="friendName">প্রিয় বন্ধু,</div>
-  <p class="msg">২০২৬-এর সব ক্লান্তি, ব্যস্ততা আর মন খারাপ পেছনে ফেলে ২০২৭ হোক তোমার জন্য আরও সুন্দর, আনন্দময় আর সফলতার বছর! নতুন বছরে আড্ডা, হাসি আর ভালো মুহূর্তগুলো আরও বাড়ুক। 🎉</p>
-  <button class="btn" id="boomBtn">আতশবাজি ফোটাও 🎆</button>
-  <div class="from">শুভেচ্ছান্তে — <b>জিয়ন (Zion)</b></div>
-</div>
+<main>
+  <!-- ১. হিরো সেকশন -->
+  <section class="hero">
+    <div class="tag">✨ HAPPY NEW YEAR 2027 ✨</div>
+    <h1>শুভ নববর্ষ!</h1>
+    <div class="name" id="friendName">প্রিয় বন্ধু,</div>
+    <div class="divider"></div>
+    <p>২০২৬-এর সব ক্লান্তি, ব্যস্ততা আর মন খারাপ পেছনে ফেলে ২০২৭ হোক তোমার জন্য আরও সুন্দর, আনন্দময় আর সফলতার বছর! 🎉</p>
+    <button class="btn" id="boomBtn">আতশবাজি ফোটাও 🎆</button>
+    <a href="#sCount" class="btn-out" style="text-decoration:none">নিচে আরও দেখো ↓</a>
+  </section>
+
+  <!-- ২. লাইভ কাউন্টডাউন -->
+  <section class="rv" id="sCount">
+    <h2 id="countTitle">২০২৭-এর অপেক্ষা</h2>
+    <p class="sub">নতুন বছর শুরু হতে বাকি...</p>
+    <div id="clock">
+      <div class="unit"><b id="ch">০০</b>ঘণ্টা</div>
+      <div class="unit"><b id="cm">০০</b>মিনিট</div>
+      <div class="unit"><b id="cs">০০</b>সেকেন্ড</div>
+    </div>
+  </section>
+
+  <!-- ৩. ফ্লিপ কার্ড -->
+  <section class="rv">
+    <h2>বন্ধুত্বের ৩টি কথা</h2>
+    <p class="sub">কার্ডগুলোতে ট্যাপ করে উল্টে দেখো</p>
+    <button class="card"><div>
+      <span class="face front">আড্ডা আর হাসি<small>উল্টে দেখো</small></span>
+      <span class="face rear">ব্যস্ততা যতই বাড়ুক, আমাদের আড্ডা আর হাসি-ঠাট্টা যেন ২০২৭-এ আরও বেশি জমে ওঠে!</span>
+    </div></button>
+    <button class="card"><div>
+      <span class="face front">ভালো থাকার দোয়া<small>উল্টে দেখো</small></span>
+      <span class="face rear">নতুন বছরে তোমার সব স্বপ্ন পূরণ হোক, আর যেকোনো কঠিন সময়ে মাথা ঠান্ডা রেখে এগিয়ে যাও।</span>
+    </div></button>
+    <button class="card"><div>
+      <span class="face front">ট্রিপ ও ঘোরাঘুরি<small>উল্টে দেখো</small></span>
+      <span class="face rear">২০২৭-এ শুধু প্ল্যান না করে যেন সত্যি সত্যি অনেকগুলো ভালো ট্রিপ আর দারুণ স্মৃতি তৈরি হয়!</span>
+    </div></button>
+  </section>
+
+  <!-- ৪. ফানুস ওড়াও -->
+  <section class="rv">
+    <h2>একটা ফানুস ওড়াও</h2>
+    <div class="glass">
+      <p class="sub" style="margin-bottom:16px">নতুন বছরের আকাশে তোমার জন্য একটা শুভকামনা ভাসিয়ে দাও</p>
+      <button class="btn" id="lanternBtn">ফানুস ওড়াও 🏮</button>
+      <p id="lanternMsg"></p>
+    </div>
+  </section>
+
+  <!-- ৫. স্ক্র্যাচ কার্ড -->
+  <section class="rv">
+    <h2>একটা লুকানো উইশ</h2>
+    <p class="sub">সোনালি অংশটুকু আঙুল দিয়ে ঘষে দেখো</p>
+    <div class="sbox" id="sbox">
+      <p id="secretText">নতুন বছরটা দারুণ কাটুক, সবসময় পাশে থেকো!</p>
+      <canvas id="scratch"></canvas>
+    </div>
+    <button class="btn-out" id="revealBtn">সবটা দেখো</button>
+  </section>
+
+  <!-- ৬. লিংক জেনারেটর -->
+  <section class="rv">
+    <div class="glass">
+      <h2>তুমিও পাঠাও</h2>
+      <p class="sub" style="margin-bottom:8px">যেকোনো বন্ধুর নাম লিখে তার নামে লিংক তৈরি করো</p>
+      <div class="share-box">
+        <input type="text" id="nameInput" placeholder="বন্ধুর নাম লিখো...">
+        <button class="btn" id="copyBtn" style="padding:10px 18px;font-size:14px">কপি</button>
+      </div>
+      <div id="copyMsg"></div>
+    </div>
+    <div class="from">শুভেচ্ছান্তে — <b>জিয়ন (Zion)</b></div>
+  </section>
+</main>
 
 <script>
-// URL থেকে নাম বের করা (?name=Rony বা ?n=ইমতিয়াজ)
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],rand=(a,b)=>a+Math.random()*(b-a);
+
+/* URL থেকে বন্ধুর নাম বের করা (?name=Rony) */
 function getFriendName(){
   const params = new URLSearchParams(location.search);
   let n = params.get('name') || params.get('n');
@@ -105,53 +233,117 @@ function getFriendName(){
   if(!n) return 'প্রিয় বন্ধু';
   return decodeURIComponent(n).replace(/[-_+]+/g,' ').trim() || 'প্রিয় বন্ধু';
 }
-
 const friend = getFriendName();
-document.getElementById('friendName').textContent = friend + ',';
-if(friend !== 'প্রিয় বন্ধু'){
-  document.title = `শুভ নববর্ষ ২০২৭, ${friend}!`;
-}
+$('#friendName').textContent = friend + ',';
+$('#secretText').textContent = `${friend}, ২০২৭-এ তোমার প্রতিটি দিন কাটুক হাসি, সুস্থতা আর দারুণ সব সাফল্যে! শুভ নববর্ষ 🎉`;
+if(friend !== 'প্রিয় বন্ধু') document.title = `শুভ নববর্ষ ২০২৭, ${friend}!`;
 
-// স্মুথ ও হালকা আতশবাজি ইফেক্ট
-const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
-let W, H, particles = [];
-const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
-resize(); addEventListener('resize', resize);
-
-function burst(x, y){
-  const colors = ['#f5c542','#ff6b81','#70d6ff','#c9a0ff','#ffffff'];
-  const col = colors[Math.random()*colors.length|0];
-  for(let i=0;i<44;i++){
-    const a = (Math.PI*2/44)*i + Math.random()*0.15;
-    const sp = 1.8 + Math.random()*4.4;
-    particles.push({x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:1, col});
+/* আতশবাজি ক্যানভাস */
+const cv=$('#fx'),ctx=cv.getContext('2d');let W,H,parts=[];
+const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};resize();addEventListener('resize',resize);
+function burst(x,y,count=52){
+  const cols=['#f5c542','#ff6b81','#70d6ff','#c9a0ff','#5ef2b6','#ffffff'];
+  const col=cols[Math.random()*cols.length|0];
+  for(let i=0;i<count;i++){
+    const a=(Math.PI*2/count)*i+rand(-0.1,0.1),sp=rand(1.8,5.2);
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:rand(.85,1.25),col,r:rand(1.8,3.2)});
   }
 }
-
+function celebrate(){
+  for(let i=0;i<6;i++)setTimeout(()=>burst(rand(W*.12,W*.88),rand(H*.12,H*.55),58),i*280);
+}
 (function loop(){
   ctx.clearRect(0,0,W,H);
-  particles = particles.filter(p => (p.life -= 0.014) > 0);
-  for(const p of particles){
-    p.x += p.vx; p.y += p.vy; p.vy += 0.045;
-    ctx.globalAlpha = Math.max(0, p.life);
-    ctx.fillStyle = p.col;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, Math.PI*2); ctx.fill();
+  parts=parts.filter(p=>(p.life-=0.014)>0);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;
+    ctx.globalAlpha=Math.max(0,p.life);
+    ctx.fillStyle=p.col;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
   }
   requestAnimationFrame(loop);
 })();
+$('#boomBtn').onclick=celebrate;
+addEventListener('click',e=>{if(!e.target.closest('button,a,input,#scratch'))burst(e.clientX,e.clientY,38)});
+setTimeout(()=>burst(W/2,H*.24,54),350);
 
-document.getElementById('boomBtn').onclick = () => {
-  for(let i=0;i<4;i++){
-    setTimeout(()=>burst(Math.random()*W*0.8+W*0.1, Math.random()*H*0.5+H*0.1), i*260);
+/* কাউন্টডাউন */
+const bn=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const target=Date.parse('2027-01-01T00:00:00+06:00');let done=false;
+function tick(){
+  const d=target-Date.now();
+  if(d<=0){
+    if(!done){
+      done=true;$('#countTitle').textContent='স্বাগতম ২০২৭! 🎉';
+      $('#clock').innerHTML='<div style="font-size:20px;color:var(--gold)">নতুন বছর শুরু হয়ে গেছে!</div>';
+      celebrate();
+    }
+    return;
+  }
+  $('#ch').textContent=bn(Math.floor(d/36e5));
+  $('#cm').textContent=bn(Math.floor(d/6e4)%60);
+  $('#cs').textContent=bn(Math.floor(d/1e3)%60);
+}
+tick();setInterval(tick,1000);
+
+/* ফ্লিপ কার্ড */
+$$('.card').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
+
+/* ফানুস */
+const wishes=[
+  '২০২৭-এ তোমার সব অসম্পূর্ণ প্ল্যান সফল হোক!',
+  'নতুন বছরে আরও বেশি ভালো স্মৃতি আর আনন্দ জমে উঠুক।',
+  'সব টেনশন দূরে যাক, জীবন হোক আরও শান্ত ও সুন্দর।'
+];
+let wi=0;
+$('#lanternBtn').onclick=function(){
+  const r=this.getBoundingClientRect(),l=document.createElement('div');
+  l.className='fly';l.style.cssText=`left:${r.left+r.width/2}px;top:${innerHeight-80}px`;
+  document.body.append(l);setTimeout(()=>l.remove(),6500);
+  $('#lanternMsg').textContent=wishes[wi++%wishes.length];
+};
+
+/* স্ক্র্যাচ কার্ড */
+const sc=$('#scratch'),g=sc.getContext('2d'),sbox=$('#sbox'),cells=new Set();let prev;
+function initScratch(){
+  const w=sc.width=sbox.clientWidth,h=sc.height=sbox.clientHeight;
+  const gr=g.createLinearGradient(0,0,w,h);
+  gr.addColorStop(0,'#9e7715');gr.addColorStop(.5,'#ffe899');gr.addColorStop(1,'#c7941a');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.fillStyle='#2a1a05';g.textAlign='center';g.font='700 16px "Hind Siliguri",sans-serif';
+  g.fillText('আঙুল দিয়ে ঘষে দেখো ✨',w/2,h/2+6);
+  g.globalCompositeOperation='destination-out';g.lineWidth=42;g.lineCap=g.lineJoin='round';
+  sbox.classList.add('ready');
+}
+const openScratch=()=>{sbox.classList.add('open');$('#revealBtn').style.visibility='hidden';burst(W/2,H*.5,40)};
+function rub(e){
+  const r=sc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  g.beginPath();g.moveTo(...(prev||[x,y]));g.lineTo(x+.1,y);g.stroke();prev=[x,y];
+  if(x>=0&&y>=0&&x<r.width&&y<r.height)cells.add((x*8/r.width|0)+','+(y*5/r.height|0));
+  if(cells.size>18)openScratch();
+}
+sc.onpointerdown=e=>{sc.setPointerCapture(e.pointerId);prev=null;rub(e)};
+sc.onpointermove=e=>{if(sc.hasPointerCapture(e.pointerId))rub(e)};
+$('#revealBtn').onclick=openScratch;
+setTimeout(initScratch,200);
+
+/* নিজের নামে লিংক কপি */
+$('#copyBtn').onclick=async()=>{
+  const val=$('#nameInput').value.trim();
+  if(!val){$('#copyMsg').textContent='আগে একটি নাম লিখো!';return}
+  const url=location.origin+location.pathname+'?name='+encodeURIComponent(val);
+  try{
+    await navigator.clipboard.writeText(url);
+    $('#copyMsg').textContent='লিংক কপি হয়েছে! এখন পেস্ট করে পাঠিয়ে দাও ✅';
+  }catch{
+    $('#copyMsg').textContent=url;
   }
 };
-// স্ক্রিনের যেকোনো জায়গায় ট্যাপ করলেও আতশবাজি ফুটবে
-addEventListener('click', e => {
-  if(!e.target.closest('button')) burst(e.clientX, e.clientY);
-});
 
-// শুরুতে একটা হালকা আতশবাজি
-setTimeout(()=>burst(W/2, H*0.26), 350);
+/* স্ক্রল প্রগ্রেস ও রিভিল */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
 </script>
 </body>
 </html>
