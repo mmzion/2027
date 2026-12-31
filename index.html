@@ -44,8 +44,18 @@ h1{
 }
 .name{
   font-family:'Hind Siliguri',sans-serif;font-size:32px;font-weight:700;
-  color:#fff;margin:8px 0 18px;text-shadow:0 0 24px rgba(245,197,66,.55)
+  color:#fff;margin:8px 0 12px;text-shadow:0 0 24px rgba(245,197,66,.55)
 }
+/* প্রেরক হাইলাইট ব্যাজ (হিরোতে) */
+.sender-badge{
+  display:inline-block;padding:7px 20px;border-radius:24px;margin-bottom:14px;
+  font-family:'Hind Siliguri',sans-serif;font-size:15.5px;color:#fff;
+  background:linear-gradient(135deg,rgba(245,197,66,.22),rgba(245,197,66,.08));
+  border:1px solid var(--gold);
+  box-shadow:0 0 20px rgba(245,197,66,.25)
+}
+.sender-badge b{color:var(--gold);font-weight:700}
+
 .divider{width:120px;height:1px;margin:10px auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .hero p{font-size:17px;color:#dfd9f5;line-height:2;margin-bottom:30px;max-width:360px}
 
@@ -132,8 +142,19 @@ h2{
 .share-inputs input::placeholder{color:#9a91b8}
 #copyMsg{margin-top:12px;font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--gold);min-height:22px;word-break:break-all}
 
-.from{margin-top:26px;font-family:'Hind Siliguri',sans-serif;font-size:15px;color:#c2b9de}
-.from b{color:var(--gold)}
+/* নিচের হাইলাইট করা শুভেচ্ছান্তে কার্ড */
+.from-box{
+  margin-top:30px;padding:18px 24px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(245,197,66,.2),rgba(245,197,66,.05));
+  border:1.5px solid var(--gold);
+  box-shadow:0 0 28px rgba(245,197,66,.25),inset 0 0 18px rgba(245,197,66,.08);
+  font-family:'Hind Siliguri',sans-serif
+}
+.from-box span{display:block;font-size:14px;color:#dfd7f2;letter-spacing:.5px}
+.from-box b{
+  display:block;margin-top:2px;font-size:24px;font-weight:700;color:var(--gold);
+  text-shadow:0 0 16px rgba(245,197,66,.5)
+}
 
 /* স্ক্রল অ্যানিমেশন */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
@@ -151,6 +172,7 @@ h2{
     <div class="tag">✨ HAPPY NEW YEAR 2027 ✨</div>
     <h1>শুভ নববর্ষ!</h1>
     <div class="name" id="friendName">বন্ধু,</div>
+    <div class="sender-badge">শুভেচ্ছান্তে — <b id="heroSender">এম এম জিয়ন</b></div>
     <div class="divider"></div>
     <p>নতুন বছর ২০২৭ সবার জন্য ভালো কাটুক। পুরনো বছরের সব ক্লান্তি ভুলে নতুন বছরটা হোক আরও সুন্দর ও আনন্দময়! 🎉</p>
     <button class="btn" id="boomBtn">আতশবাজি ফোটাও 🎆</button>
@@ -219,7 +241,12 @@ h2{
       </div>
       <div id="copyMsg"></div>
     </div>
-    <div class="from">শুভেচ্ছান্তে — <b id="senderName">এম এম জিয়ন</b></div>
+
+    <!-- হাইলাইট করা শুভেচ্ছান্তে -->
+    <div class="from-box">
+      <span>শুভেচ্ছান্তে</span>
+      <b id="senderName">এম এম জিয়ন</b>
+    </div>
   </section>
 </main>
 
@@ -243,6 +270,7 @@ if(toName){
   $('#friendName').textContent = 'বন্ধু,';
   $('#secretText').textContent = 'শুভ নববর্ষ ২০২৭! তোমার পুরো বছরটা দারুণ কাটুক 🎉';
 }
+$('#heroSender').textContent = fromName;
 $('#senderName').textContent = fromName;
 
 /* আতশবাজি ক্যানভাস */
