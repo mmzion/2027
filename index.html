@@ -87,7 +87,7 @@ h2{
 .unit b{display:block;font-size:28px;color:var(--gold);line-height:1.2}
 
 /* ফ্লিপ কার্ড */
-.card{display:block;width:100%;height:175px;perspective:1000px;margin-bottom:18px}
+.card{display:block;width:100%;height:170px;perspective:1000px;margin-bottom:18px}
 .card>div{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
 .card.flip>div{transform:rotateY(180deg)}
 .face{
@@ -124,15 +124,15 @@ h2{
 .sbox.open #scratch{opacity:0;pointer-events:none}
 
 /* শেয়ার / লিংক জেনারেটর */
-.share-box{display:flex;gap:8px;margin-top:14px}
-.share-box input{
-  flex:1;padding:11px 14px;border-radius:14px;border:1px solid var(--border);
+.share-inputs{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.share-inputs input{
+  width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border);
   background:rgba(0,0,0,.35);color:#fff;font-family:'Hind Siliguri',sans-serif;font-size:15px;outline:none
 }
-.share-box input::placeholder{color:#9a91b8}
-#copyMsg{margin-top:10px;font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--gold);min-height:22px}
+.share-inputs input::placeholder{color:#9a91b8}
+#copyMsg{margin-top:12px;font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--gold);min-height:22px;word-break:break-all}
 
-.from{margin-top:26px;font-family:'Hind Siliguri',sans-serif;font-size:14.5px;color:#b2a9cf}
+.from{margin-top:26px;font-family:'Hind Siliguri',sans-serif;font-size:15px;color:#c2b9de}
 .from b{color:var(--gold)}
 
 /* স্ক্রল অ্যানিমেশন */
@@ -150,9 +150,9 @@ h2{
   <section class="hero">
     <div class="tag">✨ HAPPY NEW YEAR 2027 ✨</div>
     <h1>শুভ নববর্ষ!</h1>
-    <div class="name" id="friendName">প্রিয় বন্ধু,</div>
+    <div class="name" id="friendName">বন্ধু,</div>
     <div class="divider"></div>
-    <p>২০২৬-এর সব ক্লান্তি, ব্যস্ততা আর মন খারাপ পেছনে ফেলে ২০২৭ হোক তোমার জন্য আরও সুন্দর, আনন্দময় আর সফলতার বছর! 🎉</p>
+    <p>নতুন বছর ২০২৭ সবার জন্য ভালো কাটুক। পুরনো বছরের সব ক্লান্তি ভুলে নতুন বছরটা হোক আরও সুন্দর ও আনন্দময়! 🎉</p>
     <button class="btn" id="boomBtn">আতশবাজি ফোটাও 🎆</button>
     <a href="#sCount" class="btn-out" style="text-decoration:none">নিচে আরও দেখো ↓</a>
   </section>
@@ -170,19 +170,19 @@ h2{
 
   <!-- ৩. ফ্লিপ কার্ড -->
   <section class="rv">
-    <h2>বন্ধুত্বের ৩টি কথা</h2>
+    <h2>নতুন বছরের ৩টি কথা</h2>
     <p class="sub">কার্ডগুলোতে ট্যাপ করে উল্টে দেখো</p>
     <button class="card"><div>
-      <span class="face front">আড্ডা আর হাসি<small>উল্টে দেখো</small></span>
-      <span class="face rear">ব্যস্ততা যতই বাড়ুক, আমাদের আড্ডা আর হাসি-ঠাট্টা যেন ২০২৭-এ আরও বেশি জমে ওঠে!</span>
+      <span class="face front">ভালো সময়<small>উল্টে দেখো</small></span>
+      <span class="face rear">২০২৭-এ আড্ডা, হাসি আর ভালো মুহূর্তগুলো আরও বাড়ুক।</span>
     </div></button>
     <button class="card"><div>
-      <span class="face front">ভালো থাকার দোয়া<small>উল্টে দেখো</small></span>
-      <span class="face rear">নতুন বছরে তোমার সব স্বপ্ন পূরণ হোক, আর যেকোনো কঠিন সময়ে মাথা ঠান্ডা রেখে এগিয়ে যাও।</span>
+      <span class="face front">নতুন শুরু<small>উল্টে দেখো</small></span>
+      <span class="face rear">পুরনো সব ঝামেলা ভুলে নতুন বছরটা দারুণভাবে শুরু হোক।</span>
     </div></button>
     <button class="card"><div>
-      <span class="face front">ট্রিপ ও ঘোরাঘুরি<small>উল্টে দেখো</small></span>
-      <span class="face rear">২০২৭-এ শুধু প্ল্যান না করে যেন সত্যি সত্যি অনেকগুলো ভালো ট্রিপ আর দারুণ স্মৃতি তৈরি হয়!</span>
+      <span class="face front">দারুণ ২০২৭<small>উল্টে দেখো</small></span>
+      <span class="face rear">সামনের প্রতিটি দিন সুস্থতা, শান্তি ও আনন্দে কাটুক!</span>
     </div></button>
   </section>
 
@@ -190,7 +190,7 @@ h2{
   <section class="rv">
     <h2>একটা ফানুস ওড়াও</h2>
     <div class="glass">
-      <p class="sub" style="margin-bottom:16px">নতুন বছরের আকাশে তোমার জন্য একটা শুভকামনা ভাসিয়ে দাও</p>
+      <p class="sub" style="margin-bottom:16px">নতুন বছরের আকাশে একটা ফানুস ভাসিয়ে দাও</p>
       <button class="btn" id="lanternBtn">ফানুস ওড়াও 🏮</button>
       <p id="lanternMsg"></p>
     </div>
@@ -201,42 +201,49 @@ h2{
     <h2>একটা লুকানো উইশ</h2>
     <p class="sub">সোনালি অংশটুকু আঙুল দিয়ে ঘষে দেখো</p>
     <div class="sbox" id="sbox">
-      <p id="secretText">নতুন বছরটা দারুণ কাটুক, সবসময় পাশে থেকো!</p>
+      <p id="secretText">শুভ নববর্ষ ২০২৭! দারুণ কাটুক পুরো বছর।</p>
       <canvas id="scratch"></canvas>
     </div>
     <button class="btn-out" id="revealBtn">সবটা দেখো</button>
   </section>
 
-  <!-- ৬. লিংক জেনারেটর -->
+  <!-- ৬. প্রেরক ও প্রাপকসহ লিংক জেনারেটর -->
   <section class="rv">
     <div class="glass">
       <h2>তুমিও পাঠাও</h2>
-      <p class="sub" style="margin-bottom:8px">যেকোনো বন্ধুর নাম লিখে তার নামে লিংক তৈরি করো</p>
-      <div class="share-box">
-        <input type="text" id="nameInput" placeholder="বন্ধুর নাম লিখো...">
-        <button class="btn" id="copyBtn" style="padding:10px 18px;font-size:14px">কপি</button>
+      <p class="sub" style="margin-bottom:8px">প্রাপক ও প্রেরকের নাম লিখে নতুন লিংক বানাও</p>
+      <div class="share-inputs">
+        <input type="text" id="toInput" placeholder="প্রাপকের নাম (যাকে পাঠাবে)">
+        <input type="text" id="fromInput" placeholder="তোমার নাম (প্রেরক)">
+        <button class="btn" id="copyBtn" style="width:100%">লিংক তৈরি ও কপি করো</button>
       </div>
       <div id="copyMsg"></div>
     </div>
-    <div class="from">শুভেচ্ছান্তে — <b>জিয়ন (Zion)</b></div>
+    <div class="from">শুভেচ্ছান্তে — <b id="senderName">এম এম জিয়ন</b></div>
   </section>
 </main>
 
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],rand=(a,b)=>a+Math.random()*(b-a);
+const clean=s=>decodeURIComponent(s).replace(/[-_+]+/g,' ').trim();
 
-/* URL থেকে বন্ধুর নাম বের করা (?name=Rony) */
-function getFriendName(){
-  const params = new URLSearchParams(location.search);
-  let n = params.get('name') || params.get('n');
-  if(!n && location.hash) n = location.hash.slice(1);
-  if(!n) return 'প্রিয় বন্ধু';
-  return decodeURIComponent(n).replace(/[-_+]+/g,' ').trim() || 'প্রিয় বন্ধু';
+/* URL থেকে প্রাপক (?t= বা ?name=) এবং প্রেরক (?f=) বের করা */
+const params = new URLSearchParams(location.search);
+const rawTo = params.get('t') || params.get('name') || params.get('n') || '';
+const rawFrom = params.get('f') || params.get('from') || '';
+
+const toName = rawTo ? clean(rawTo) : '';
+const fromName = rawFrom ? clean(rawFrom) : 'এম এম জিয়ন';
+
+if(toName){
+  $('#friendName').textContent = toName + ',';
+  $('#secretText').textContent = `${toName}, শুভ নববর্ষ ২০২৭! তোমার পুরো বছরটা দারুণ কাটুক 🎉`;
+  document.title = `শুভ নববর্ষ ২০২৭, ${toName}!`;
+} else {
+  $('#friendName').textContent = 'বন্ধু,';
+  $('#secretText').textContent = 'শুভ নববর্ষ ২০২৭! তোমার পুরো বছরটা দারুণ কাটুক 🎉';
 }
-const friend = getFriendName();
-$('#friendName').textContent = friend + ',';
-$('#secretText').textContent = `${friend}, ২০২৭-এ তোমার প্রতিটি দিন কাটুক হাসি, সুস্থতা আর দারুণ সব সাফল্যে! শুভ নববর্ষ 🎉`;
-if(friend !== 'প্রিয় বন্ধু') document.title = `শুভ নববর্ষ ২০২৭, ${friend}!`;
+$('#senderName').textContent = fromName;
 
 /* আতশবাজি ক্যানভাস */
 const cv=$('#fx'),ctx=cv.getContext('2d');let W,H,parts=[];
@@ -291,9 +298,9 @@ $$('.card').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
 
 /* ফানুস */
 const wishes=[
-  '২০২৭-এ তোমার সব অসম্পূর্ণ প্ল্যান সফল হোক!',
-  'নতুন বছরে আরও বেশি ভালো স্মৃতি আর আনন্দ জমে উঠুক।',
-  'সব টেনশন দূরে যাক, জীবন হোক আরও শান্ত ও সুন্দর।'
+  'শুভ নববর্ষ ২০২৭! পুরো বছরটা দারুণ কাটুক।',
+  'নতুন বছরে আরও বেশি ভালো সময় আর আনন্দ আসুক।',
+  'সব টেনশন দূরে যাক, জীবন হোক আরও সুন্দর।'
 ];
 let wi=0;
 $('#lanternBtn').onclick=function(){
@@ -327,14 +334,17 @@ sc.onpointermove=e=>{if(sc.hasPointerCapture(e.pointerId))rub(e)};
 $('#revealBtn').onclick=openScratch;
 setTimeout(initScratch,200);
 
-/* নিজের নামে লিংক কপি */
+/* ছোট লিংক তৈরি ও কপি (?t=...&f=...) */
 $('#copyBtn').onclick=async()=>{
-  const val=$('#nameInput').value.trim();
-  if(!val){$('#copyMsg').textContent='আগে একটি নাম লিখো!';return}
-  const url=location.origin+location.pathname+'?name='+encodeURIComponent(val);
+  const toVal=$('#toInput').value.trim();
+  const fromVal=$('#fromInput').value.trim();
+  if(!toVal){$('#copyMsg').textContent='আগে প্রাপকের নাম লিখো!';return}
+  let q = '?t=' + encodeURIComponent(toVal);
+  if(fromVal) q += '&f=' + encodeURIComponent(fromVal);
+  const url = location.origin + location.pathname + q;
   try{
     await navigator.clipboard.writeText(url);
-    $('#copyMsg').textContent='লিংক কপি হয়েছে! এখন পেস্ট করে পাঠিয়ে দাও ✅';
+    $('#copyMsg').textContent='লিংক কপি হয়েছে! ✅ ' + url;
   }catch{
     $('#copyMsg').textContent=url;
   }
