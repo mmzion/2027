@@ -334,17 +334,17 @@ sc.onpointermove=e=>{if(sc.hasPointerCapture(e.pointerId))rub(e)};
 $('#revealBtn').onclick=openScratch;
 setTimeout(initScratch,200);
 
-/* ছোট লিংক তৈরি ও কপি (?t=...&f=...) */
+/* ছোট ও সুন্দর লিংক তৈরি (সরাসরি বাংলা অক্ষরসহ) */
 $('#copyBtn').onclick=async()=>{
-  const toVal=$('#toInput').value.trim();
-  const fromVal=$('#fromInput').value.trim();
+  const toVal=$('#toInput').value.trim().replace(/\s+/g,'-');
+  const fromVal=$('#fromInput').value.trim().replace(/\s+/g,'-');
   if(!toVal){$('#copyMsg').textContent='আগে প্রাপকের নাম লিখো!';return}
-  let q = '?t=' + encodeURIComponent(toVal);
-  if(fromVal) q += '&f=' + encodeURIComponent(fromVal);
+  let q = '?t=' + toVal;
+  if(fromVal) q += '&f=' + fromVal;
   const url = location.origin + location.pathname + q;
   try{
     await navigator.clipboard.writeText(url);
-    $('#copyMsg').textContent='লিংক কপি হয়েছে! ✅ ' + url;
+    $('#copyMsg').textContent='ছোট লিংক কপি হয়েছে! ✅ ' + url;
   }catch{
     $('#copyMsg').textContent=url;
   }
